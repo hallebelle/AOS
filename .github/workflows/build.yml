@@ -15,7 +15,7 @@ jobs:
       - name: Package
         run: |
           mkdir -p dist/App/AngerOfStick2
-          cp aos2 onion/config.json onion/launch.sh dist/App/AngerOfStick2/
+          cp aos2 onion/config.json onion/launch.sh onion/controls.cfg dist/App/AngerOfStick2/
           chmod +x dist/App/AngerOfStick2/aos2 dist/App/AngerOfStick2/launch.sh
       - uses: actions/upload-artifact@v4
         with:
