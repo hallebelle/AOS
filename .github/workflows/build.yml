@@ -1,0 +1,23 @@
+name: build
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  miyoo:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update
+      - run: sudo apt-get install -y gcc-arm-linux-gnueabi libc6-dev-armel-cross
+      - name: Build zlib for armel
+        run: |
+          git clone --depth 1 --branch v1.3.1 https://github.com/madler/zlib
+          cd zlib && CC=arm-linux-gnueabi-gcc ./configure --static --prefix=$PWD/out && make -j2 install
+      - run: make CFLAGS="-O2 -march=armv7-a -mfpu=neon -mfloat-abi=softfp -fno-builtin -Izlib/out/include -Lzlib/out/lib"
+      - name: Package
+        run: |
+          mkdir -p dist/App/AngerOfStick2
+          cp aos2 onion/config.json onion/launch.sh dist/App/AngerOfStick2/
+          chmod +x dist/App/AngerOfStick2/aos2 dist/App/AngerOfStick2/launch.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AngerOfStick2-OnionOS
+          path: dist
