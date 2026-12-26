@@ -1,0 +1,5 @@
+*.apk
+*.so
+aos2
+dist/
+zlib/
