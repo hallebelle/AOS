@@ -14,9 +14,13 @@ jobs:
       - run: make CFLAGS="-O3 -ffast-math -march=armv7-a -mfpu=neon -mfloat-abi=softfp -fno-builtin -Izlib/out/include -Lzlib/out/lib"
       - name: Package
         run: |
-          mkdir -p dist/App/AngerOfStick2
-          cp aos2 onion/config.json onion/launch.sh onion/controls.cfg dist/App/AngerOfStick2/
-          chmod +x dist/App/AngerOfStick2/aos2 dist/App/AngerOfStick2/launch.sh
+          ports=dist/Roms/PORTS
+          game=$ports/Games/AngerOfStick2
+          mkdir -p $game $ports/Imgs $ports/Shortcuts/Action
+          cp aos2 onion/launch.sh onion/controls.cfg onion/cover.png $game/
+          cp onion/cover.png "$ports/Imgs/Anger of Stick 2.png"
+          cp onion/port.sh "$ports/Shortcuts/Action/Anger of Stick 2.notfound"
+          chmod +x $game/aos2 $game/launch.sh
       - uses: actions/upload-artifact@v4
         with:
           name: AngerOfStick2-OnionOS
